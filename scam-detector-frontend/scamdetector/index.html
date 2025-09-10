@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Scam Detection Tool</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 🔷 Navbar -->
+  <header class="navbar">
+    <div class="navbar-brand">ClickSafe</div>
+    <nav class="navbar-menu">
+      <a href="#" id="reportLink">Report a Scam</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- 🔍 Main Tool -->
+  <main class="main-content">
+    <div class="card">
+      <span class="info-badge" onclick="togglePopup()" title="Click to learn more.">i</span>
+      <h1>🔍 Website Scam Detection Tool</h1>
+      <form id="scanForm">
+        <input id="urlInput" type="text" placeholder="Enter URL" required />
+        <button type="submit">Check</button>
+        <div id="loading" style="display: none; color: gray;">Checking...</div>
+      </form>
+      <div id="result" class="result-message"></div>
+    </div>
+
+    <!-- 🪞 Mirror Mode Simulation -->
+    <div id="mirrorMode" style="display: none;" class="card mirror-card">
+      <h2 style="color: red; text-shadow: 0 0 10px red;">💀 Mirror Mode Activated</h2>
+      <p style="font-style: italic;">This is what a scammer might collect if you clicked a phishing link:</p>
+      <button id="startMirrorBtn" style="margin-top: 10px;">👁 Go Live in Mirror Mode</button>
+      <div id="mirrorTerminal" class="mirror-terminal" style="display: none;"></div>
+      <div class="static-noise"></div>
+    </div>
+
+    <!-- 🔴 Fullscreen Countdown Popup -->
+    <div id="mirrorPopup" style="display: none;">
+      ⚠️ WARNING ⚠️<br><br>
+      Entering Mirror Mode...<br>
+      <span id="mirrorCountdown">3</span>
+    </div>
+
+    <!-- 🔊 Optional Scary Sound -->
+    <audio id="mirrorSound" src="https://freesound.org/data/previews/250/250629_4486188-lq.mp3" preload="auto"></audio>
+
+    <!-- 🚨 Report a Scam Section -->
+    <div class="card report-card" id="reportSection" style="margin-top: 40px; display: none;">
+      <h2>🚨 Report a Scam</h2>
+      <form id="reportForm">
+        <input type="text" id="reportUrl" placeholder="🔗 Suspicious Website URL" required />
+        <select id="scamType" required>
+          <option value="">📂 Select Scam Type</option>
+          <option value="Phishing">🎣 Phishing</option>
+          <option value="Fake E-Commerce">🛒 Fake E-Commerce</option>
+          <option value="Investment Scam">💸 Investment Scam</option>
+          <option value="Impersonation">👤 Impersonation</option>
+          <option value="Other">❓ Other</option>
+        </select>
+        <textarea id="description" placeholder="📝 Describe the scam (optional)" rows="4"></textarea>
+        <button type="submit">🚀 Submit Report</button>
+        <div id="reportStatus" style="margin-top: 10px; font-weight: bold;"></div>
+      </form>
+    </div>
+
+    <!-- 📦 Info Popup -->
+    <div id="popupBox" class="popup-box">
+      <h3 class="popup-title">OVERVIEW</h3>
+      <p class="popup-text">
+        Enter the website URL you want to verify.<br />
+        Click "Check" to see if it's safe or a potential scam.<br />
+        Stay alert. Stay safe!
+      </p>
+    </div>
+
+    <!-- 🛡️ Tips -->
+    <section class="tips-section">
+      <h2 class="tips-heading">🛡️ Tips to Outsmart Online Scammers</h2>
+      <ul class="tips-list">
+        <li><strong>Always double-check URLs — scammers use lookalike domains.</strong></li>
+        <li><strong>Never share personal info on suspicious sites.</strong></li>
+        <li><strong>Use verified sources, avoid unknown links.</strong></li>
+        <li><strong>Trust your instincts — if it feels off, it probably is.</strong></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
