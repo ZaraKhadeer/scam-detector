@@ -1,0 +1,7 @@
+text,label
+"Congratulations! You've won a free iPhone, click here!",scam
+"Your account has been suspended, verify your details now!",scam
+"Get rich quick! Limited-time offer, invest now!",scam
+"Meeting at 10am tomorrow, please confirm",not_scam
+"Your invoice is attached, please check and pay",not_scam
+"Let's catch up at the café later today",not_scam
